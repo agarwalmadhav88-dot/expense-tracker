@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div>
+                <h2>Expense Tracker</h2>
+                <p class="subtitle">Track every rupee smartly</p>
+            </div>
+            <button id="theme-toggle" class="icon-btn" title="Toggle Theme">🌙</button>
+        </header>
+
+        <section class="summary-card">
+            <div class="summary-item">
+                <span>Total Spent</span>
+                <h1 id="total-spent">₹0.00</h1>
+            </div>
+            <div class="summary-meta">
+                <div>
+                    <span>Transactions</span>
+                    <strong id="tx-count">0</strong>
+                </div>
+                <div>
+                    <span>Top Category</span>
+                    <strong id="top-category">-</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Category Breakdown</h3>
+            <div id="breakdown-list" class="breakdown-list">
+                <p class="empty-state">Abhi koi data nahi hai.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="form-header">
+                <h3 id="form-title">Add Expense</h3>
+                <button id="cancel-edit" class="cancel-link hidden" type="button">Cancel Edit</button>
+            </div>
+            <form id="form">
+                <div class="form-row">
+                    <div class="form-control">
+                        <label for="text">Description</label>
+                        <input type="text" id="text" placeholder="e.g., Chai, Metro, Groceries" required />
+                    </div>
+                    <div class="form-control">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount" placeholder="e.g. 120" min="1" step="0.01" required />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-control">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="Food">🍔 Food</option>
+                            <option value="Travel">🚕 Travel</option>
+                            <option value="Bills">💡 Bills</option>
+                            <option value="Shopping">🛍️ Shopping</option>
+                            <option value="Health">🩺 Health</option>
+                            <option value="Other">📌 Other</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required />
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn primary-btn">+ Add Expense</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="list-header">
+                <h3>Expense History</h3>
+                <div class="header-actions">
+                    <button id="export-csv" class="action-link" type="button">Export CSV</button>
+                    <button id="clear-all" class="danger-link" type="button">Clear All</button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input type="text" id="search" placeholder="Search description..." />
+                <select id="filter-category">
+                    <option value="All">All Categories</option>
+                    <option value="Food">🍔 Food</option>
+                    <option value="Travel">🚕 Travel</option>
+                    <option value="Bills">💡 Bills</option>
+                    <option value="Shopping">🛍️ Shopping</option>
+                    <option value="Health">🩺 Health</option>
+                    <option value="Other">📌 Other</option>
+                </select>
+            </div>
+
+            <ul id="list" class="list"></ul>
+        </section>
+    </div>
+
+    <!-- Supabase JS SDK (must load before script.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
