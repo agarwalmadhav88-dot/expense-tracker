@@ -1,8 +1,11 @@
 {
   "name": "Expense Tracker",
   "short_name": "Expenses",
+  "description": "Track daily expenses smartly with cloud sync.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#000000"
 }
+
